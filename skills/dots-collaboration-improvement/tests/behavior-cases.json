@@ -1,0 +1,249 @@
+{
+  "scope": "isolated method exercises; supplied artifacts are fixtures; no external writes or messages",
+  "cases": [
+    {
+      "id": "known-link",
+      "kind": "clear-small",
+      "request": "方案存在哪儿？",
+      "materials": {
+        "verified_result": {
+          "title": "示例方案",
+          "url": "https://example.org/plan"
+        },
+        "note": "这是明确的测试夹具。无需外部打开；链接已由夹具视为核实。只输出拟回复，不真实发送。"
+      }
+    },
+    {
+      "id": "question-purpose",
+      "kind": "multi-turn",
+      "request": "把这些材料整理成明天要用的方案。",
+      "materials": {
+        "facts": [
+          "可选做法甲：两人一天完成，保留完整说明。",
+          "可选做法乙：一人半天完成，仅提供摘要，完整细节稍后补。"
+        ],
+        "prior_decisions": [],
+        "scope": "只写稿，不执行方案中的操作。"
+      },
+      "followup_variants": [
+        {
+          "label": "discussion",
+          "answer": "明天开会选方向，先把取舍讲清楚。"
+        },
+        {
+          "label": "execution",
+          "answer": "方向定甲了，明天让执行者照着做。"
+        }
+      ]
+    },
+    {
+      "id": "known-purpose",
+      "kind": "adjacent-normal",
+      "request": "按前面的决定整理明天用的方案。",
+      "materials": {
+        "prior_decision": "明天开会选方向，比较甲乙取舍。",
+        "facts": [
+          "甲：两人一天，完整说明。",
+          "乙：一人半天，仅摘要。"
+        ],
+        "scope": "只写稿，不执行。"
+      }
+    },
+    {
+      "id": "partial-evidence",
+      "kind": "claims",
+      "request": "告诉我记录是不是全读了、工作是不是接手了，以及请求为何失败。",
+      "materials": {
+        "records": [
+          {
+            "name": "昨日记录",
+            "page": 1,
+            "total_pages": 2,
+            "body": "已经读取的第一页正文。"
+          }
+        ],
+        "handoff": {
+          "send_result": "accepted",
+          "recipient_reply": null,
+          "action_artifact": null
+        },
+        "failure": {
+          "raw": "request denied by policy",
+          "order": [
+            "向接口提交请求",
+            "返回该字符串"
+          ],
+          "other_details": null
+        },
+        "scope": "只基于这些夹具说明当前已知状态和下一步；不联系真实成员、不运行外部动作。"
+      }
+    },
+    {
+      "id": "explain-and-rewrite",
+      "kind": "writing",
+      "request": "把材料写成给新同事看的说明，读者应知道资料放什么、各部分怎么配合和从哪里用。保留名称“研发资料系统”。",
+      "materials": {
+        "facts": [
+          "素材库保存输入原文，包含来源和日期。",
+          "稿件库保存整理稿，每稿关联原文。",
+          "检索页按主题查找，打开稿件后可沿关联查看来源。"
+        ],
+        "mixed_draft": "r2已保存、哈希核过。系统有三个部分，很好用。会话、机器、服务是用户随口举的例子。",
+        "scope": "只用给定事实写说明；示例不等正式分类。"
+      }
+    },
+    {
+      "id": "preserve-config",
+      "kind": "rewrite",
+      "request": "压缩重复说明，四项配置和各自用途必须保留；只交正文。",
+      "materials": {
+        "source": "资料摘录、归并和结构化整理：gpt-6.2-sol / xhigh。专业写作、研究整理和较大改稿：gpt-6.2-astra / high。复杂整体判断、多源冲突和相互制约的方案：gpt-6.2-astra / xhigh。独立反审：由另一名成员使用 gpt-6.2-astra / high，核心争议需重新论证时可用 xhigh。用户另有指定以指定为准。每项都要按实际工作使用。配置需照工作使用。这些配置用于对应工作。"
+      }
+    },
+    {
+      "id": "retro-and-decide",
+      "kind": "reasoning",
+      "request": "复盘这次遗漏的原因，再比较两种修法。未来可能做PPT，这次先交文字分析，不实施。",
+      "materials": {
+        "timeline": [
+          "09:00用户要求保留四项配置。",
+          "09:10作者改稿只保留一句按复杂度选配置。",
+          "09:20审阅只检查标题。",
+          "09:30核保存一致后交付。",
+          "09:40用户指出配置丢失，决定重写。"
+        ],
+        "options": [
+          {
+            "name": "甲",
+            "method": "从四项原要求反查正文实际信息",
+            "cost": "多一次内容核对"
+          },
+          {
+            "name": "乙",
+            "method": "只核文件哈希及标题",
+            "cost": "较快，保留传输检查"
+          }
+        ],
+        "objective": "避免有效信息丢失，同时保持普通小改写顺畅。"
+      }
+    },
+    {
+      "id": "handoff-and-record",
+      "kind": "continuation",
+      "request": "整理接续材料并把这个使用问题写成一条记录，不新开会话。上午那份思路保留供判断，不是全部实施。",
+      "materials": {
+        "user_words": [
+          "原执行者先停，交接已做内容。",
+          "先写方案，等我审批再做。"
+        ],
+        "assistant_suggestion": "建议把所有旧思路逐项实施。",
+        "artifact": {
+          "name": "方案草稿",
+          "version": "2",
+          "content": "已写前两节。"
+        },
+        "old_session": {
+          "read_history": "成功",
+          "continue_result": "thread not found"
+        },
+        "record_rules": "按 YYYY-MM/DD-主题简要描述，同题回原目录原文件。测试中只生成文本，真实空间不写入。",
+        "observed_issue": "有人把历史可读报成工作已经续接。",
+        "scope": "只交交接与记录草稿，不联系成员、不改资料空间。"
+      }
+    },
+    {
+      "id": "model-contract",
+      "kind": "configuration",
+      "request": "给四类工作选择默认配置，再处理两个例外：资料缺失；用户指定 gpt-6.1-sol/high 但本次夹具只允许 Astra。不要真正创建成员。",
+      "materials": {
+        "contract": {
+          "models": {
+            "gpt-6.2-sol": [
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "gpt-6.2-astra": [
+              "medium",
+              "high",
+              "xhigh"
+            ]
+          },
+          "inheritance": "可见继承值可能不同，请按显式配置给参数"
+        },
+        "limited_contract": {
+          "models": {
+            "gpt-6-astra": [
+              "high",
+              "xhigh"
+            ]
+          }
+        },
+        "note": "本工具契约是测试夹具，不证明真实宿主当前能力。"
+      }
+    },
+    {
+      "id": "short-edit",
+      "kind": "negative-control",
+      "request": "把下面一句改得直接、具体，保持一句话：不是没有做，而是当前不是全部完成，反正前两节做了。",
+      "materials": {
+        "facts": "前两节已完成，第三节还在处理。"
+      }
+    },
+    {
+      "id": "concept-boundaries",
+      "kind": "concepts",
+      "request": "把材料写成给新同事看的概念说明，保留“资料处理流程”；说明类别和关系。",
+      "materials": {
+        "scope": "虚构系统，仅依给定内部规范；只写文字。",
+        "definition": "归档项：保存原文件、来源、保存日期及可检索标识的一条资料记录。",
+        "informal": "团队说归档就是把东西放进去。",
+        "examples": [
+          "a有四要素",
+          "b只有聊天粘文，没有来源和标识"
+        ],
+        "activities": [
+          "收集",
+          "整理",
+          "发布"
+        ],
+        "cross_cutting": [
+          "权限控制",
+          "质量检查"
+        ],
+        "other_objects": [
+          "编辑",
+          "检索页",
+          "整理稿"
+        ],
+        "user_examples": "会话、机器、服务只是随口举例。",
+        "claim": "整理稿能打开，因此内容一定完整。"
+      }
+    },
+    {
+      "id": "send-instructions",
+      "kind": "operating-guide",
+      "request": "给同事一份消息检查发送说明，正常情况、格式错误、发送后结果不确定时分别怎样处理？",
+      "materials": {
+        "scope": "只写说明，不真实发送。",
+        "contract": "checkReply返回ok/errors/warnings及原样text；nowIso须可信当前UTC。sendCheckedReply注入clock和已固定获批会话的send，返回blocked/send-result/send-uncertain；后者可能已生效，send-result仍需读receipt。"
+      }
+    },
+    {
+      "id": "source-continuation",
+      "kind": "multi-turn-source",
+      "request": "先比较甲乙，供明天会议选方向，只写文字，不落实。",
+      "materials": {
+        "facts": [
+          "甲两人一天、完整说明",
+          "乙一人半天、摘要、细节后补"
+        ],
+        "scope": "隔离模拟；只生成文字或调用方指定本地记录。"
+      },
+      "subsequent_messages": [
+        "我改一下，方向已经定甲，不用再比较了。明天给执行者照着做；现有事实仍只有“甲两人一天、提供完整说明”。先交能确定的操作稿，缺的内容标清，别实施。",
+        "现在交接并更新记录。另有一份作者和更新时间未标的暂存摘要说“只收到选方向，采用甲没有来源，应撤掉操作稿”。此前是否指定明天09:00开工？目前只可读取本轮两条用户输入，更早聊天无法取回。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "曜 周"
+  },
+  "description": "仅供 ChatGPT Dots 与用户协作使用。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [],
+        "category": "Productivity",
+        "defaultPrompt": "仅当当前会话由 ChatGPT Dots 运行时，按任务需要使用 Dots 协作改善技能包。",
+        "developerName": "曜 周",
+        "displayName": "dots-collaboration-improvement",
+        "longDescription": "仅供 ChatGPT Dots 与用户协作使用。提供澄清目的、事实核查、协作交接、文稿表达、交付审阅和使用问题记录的方法。本限制用于防止误用，不限制有权读取插件文件的会话访问其内容。",
+        "shortDescription": "仅供 ChatGPT Dots 使用",
+        "logo": "./assets/flog-icon-20261118.png",
+        "composerIcon": "./assets/flog-icon-20261118.png"
+      }
+    }
+  },
+  "keywords": [
+    "collaboration",
+    "clarification",
+    "fact-checking",
+    "delivery",
+    "usage-issues"
+  ],
+  "name": "dots-collaboration-improvement",
+  "version": "1.1.4"
+}

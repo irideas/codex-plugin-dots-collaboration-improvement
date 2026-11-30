@@ -1,0 +1,14 @@
+{
+  "text": "【核查结果｜13:30】\n已核第一节，第二节仍待处理。",
+  "rule": {
+    "schema_version": 1,
+    "rule_version": "1",
+    "first_line": "【{theme}｜{time}】",
+    "time_zone": "Asia/Shanghai",
+    "date_in_header": false,
+    "require_body": true,
+    "clock_source": "trusted-utc-iso",
+    "time_match": "same-minute-at-send-invocation"
+  },
+  "nowIso": "2026-11-17T05:30:10Z"
+}
